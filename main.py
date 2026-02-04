@@ -9,6 +9,9 @@ from planner.routes.events import event_router
 
 # PEN
 
+# eventhub
+from eventhub.api.router import api_router as eventhub_router
+
 
 import uvicorn
 
@@ -22,9 +25,10 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 
-app.include_router(user_router)
-app.include_router(event_router, prefix="/events", tags=["events"])
-app.include_router(pen_v1_router)
+# app.include_router(user_router)
+# app.include_router(event_router, prefix="/events", tags=["events"])
+# app.include_router(pen_v1_router)
+app.include_router(eventhub_router, prefix="/eventhub", tags=["eventhub"])
 
 
 
